@@ -28,7 +28,7 @@
         const particleSprite = createCircleTexture();
 
         // 1. Ambient Hero Background Space Particles
-        const heroPContainer = document.getElementById('hero-canvas-particles');
+        const heroPContainer = document.getElementById('herov3-canvas-particles');
         if (heroPContainer) {
             const bgScene = new THREE.Scene();
             bgScene.fog = new THREE.FogExp2(0x050505, 0.002);
@@ -95,7 +95,7 @@
         }
 
         // 2. Centered Hero 3D Space Behind Title: Auto-Rotating 3D Album Product Box
-        const boxContainer = document.getElementById('hero-3d-box-canvas');
+        const boxContainer = document.getElementById('herov3-3d-box-canvas');
         if (boxContainer) {
             const scene = new THREE.Scene();
 
@@ -217,8 +217,8 @@
             const textureCache = new Map();
 
             function getSlidesData() {
-                const nonCloned = document.querySelectorAll('#herov3 .owl-item:not(.cloned) .hero__slide');
-                const sourceSlides = nonCloned.length ? nonCloned : document.querySelectorAll('#herov3 .hero__slide');
+                const nonCloned = document.querySelectorAll('#herov3 .owl-item:not(.cloned) .herov3__slide');
+                const sourceSlides = nonCloned.length ? nonCloned : document.querySelectorAll('#herov3 .herov3__slide');
                 return Array.from(sourceSlides).map((el) => ({
                     cover: el.getAttribute('data-cover') || '',
                     title: el.getAttribute('data-title') || 'Latest Release'
@@ -338,7 +338,7 @@
                 if (!window.jQuery) return;
                 const $ = window.jQuery;
                 const $herov3 = $('.herov3');
-                const $heroBgContainer = $('#hero-bg-container');
+                const $heroBgContainer = $('#herov3-bg-container');
                 if (!$herov3.length || !$.fn.owlCarousel || $herov3.hasClass('owl-loaded')) return;
 
                 const getSlideIndex = (eventIndex) => {
@@ -347,7 +347,7 @@
                         return owl.relative(eventIndex);
                     }
                     if (typeof eventIndex === 'number') {
-                        const count = $herov3.find('.owl-item:not(.cloned) .hero__slide').length || 1;
+                        const count = $herov3.find('.owl-item:not(.cloned) .herov3__slide').length || 1;
                         return eventIndex % count;
                     }
                     const $activeItem = $herov3.find('.owl-item.active');
@@ -358,13 +358,13 @@
 
                 const switchHeroBg = (index) => {
                     const relIndex = getSlideIndex(index);
-                    const $layers = $heroBgContainer.find('.hero-bg-layer');
+                    const $layers = $heroBgContainer.find('.herov3-bg-layer');
                     if ($layers.length > 0) {
                         $layers.removeClass('active').eq(relIndex % $layers.length).addClass('active');
                     }
                 };
 
-                $heroBgContainer.find('.hero-bg-layer').each(function () {
+                $heroBgContainer.find('.herov3-bg-layer').each(function () {
                     const style = $(this).attr('style') || '';
                     const match = style.match(/url\(['"]?([^'"]+)['"]?\)/);
                     if (match && match[1]) {
@@ -444,7 +444,7 @@
             window.initHeroV3Carousel();
 
             // Subtle mouse parallax tilt on the Hero section without blocking title clicks
-            const heroSection = document.getElementById('hero-section');
+            const heroSection = document.getElementById('herov3-section');
             let hoverTiltX = 0;
             let hoverTiltY = 0;
 

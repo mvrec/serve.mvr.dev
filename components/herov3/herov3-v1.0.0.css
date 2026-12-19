@@ -12,7 +12,7 @@
     margin: -48px;
 }
 
-.hero-bg-container {
+.herov3-bg-container {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -22,7 +22,7 @@
     z-index: 0;
 }
 
-.hero-bg-container::after {
+.herov3-bg-container::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -35,7 +35,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-.hero-bg-layer {
+.herov3-bg-layer {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -50,7 +50,7 @@
     will-change: opacity, transform;
 }
 
-@keyframes heroBgZoomPulse {
+@keyframes herov3BgZoomPulse {
     0% {
         transform: scale(1);
     }
@@ -60,14 +60,14 @@
     }
 }
 
-.hero-bg-layer.active {
+.herov3-bg-layer.active {
     opacity: 0.4;
     transform: scale(1);
-    animation: heroBgZoomPulse 12s ease-in-out infinite alternate;
+    animation: herov3BgZoomPulse 12s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-bg-layer.active {
+    .herov3-bg-layer.active {
         animation: none;
     }
 }
@@ -89,7 +89,7 @@
     pointer-events: none;
 }
 
-.hero__slide {
+.herov3__slide {
     width: 100%;
     position: relative;
     outline: none;
@@ -144,7 +144,7 @@
     }
 }
 
-@keyframes fadeIn {
+@keyframes herov3FadeIn {
     from {
         opacity: 0;
     }
@@ -154,13 +154,13 @@
     }
 }
 
-.fadeIn {
-    animation-name: fadeIn;
+.herov3 .fadeIn {
+    animation-name: herov3FadeIn;
     animation-duration: 0.7s;
     animation-fill-mode: both;
 }
 
-@keyframes fadeOut {
+@keyframes herov3FadeOut {
     from {
         opacity: 1;
     }
@@ -170,32 +170,32 @@
     }
 }
 
-.fadeOut {
-    animation-name: fadeOut;
+.herov3 .fadeOut {
+    animation-name: herov3FadeOut;
     animation-duration: 0.7s;
     animation-fill-mode: both;
 }
 
-.hero-v3-section {
+.herov3-section {
     padding-top: 5rem;
     padding-bottom: 3rem;
 }
 
-.hero-v3-top {
+.herov3-top {
     position: relative;
     z-index: 10;
 }
 
-.hero-release-title {
+.herov3-release-title {
     line-height: 1.05;
     text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
 }
 
-.hero-release-artist {
+.herov3-release-artist {
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
 }
 
-.hero-3d-space {
+.herov3-3d-space {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -209,52 +209,52 @@
 }
 
 @media (min-width: 1024px) {
-    .hero-3d-space {
+    .herov3-3d-space {
         left: 48%;
         right: auto;
         width: min(46%, 620px);
     }
 }
 
-.hero-3d-box-canvas {
+.herov3-3d-box-canvas {
     position: relative;
     width: 100%;
     height: 100%;
 }
 
-.hero-3d-box-canvas canvas {
+.herov3-3d-box-canvas canvas {
     display: block;
     width: 100% !important;
     height: 100% !important;
 }
 
-.hero-platform-icons svg {
+.herov3-platform-icons svg {
     width: 15px;
     height: 15px;
     fill: currentColor;
 }
 
-.hero-platform-icons .hero-pf-yt svg {
+.herov3-platform-icons .herov3-pf-yt svg {
     width: 16px;
     height: 16px;
     fill: none;
 }
 
-.hero-platform-icons .hero-pf-bp svg {
+.herov3-platform-icons .herov3-pf-bp svg {
     width: 24px;
     height: 24px;
     fill: currentColor;
 }
 
-.hero-circle-badge-svg {
+.herov3-circle-badge-svg {
     width: 100% !important;
     height: 100% !important;
     fill: currentColor;
-    animation: heroBadgeSpin 16s linear infinite;
+    animation: herov3BadgeSpin 16s linear infinite;
     transform-origin: center center;
 }
 
-@keyframes heroBadgeSpin {
+@keyframes herov3BadgeSpin {
     from {
         transform: rotate(0deg);
     }
@@ -264,7 +264,7 @@
     }
 }
 
-.hero-view-release-btn svg {
+.herov3-view-release-btn svg {
     width: 15px;
     height: 15px;
     fill: none !important;
@@ -272,6 +272,6 @@
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hero-view-release-btn:hover svg {
+.herov3-view-release-btn:hover svg {
     transform: rotate(45deg);
 }
