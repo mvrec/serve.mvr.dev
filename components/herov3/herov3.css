@@ -1,0 +1,277 @@
+/* ─── Hero V3 Carousel, Background, 3D Space & Stamp Badge ─── */
+.herov3.owl-carousel {
+    position: relative;
+    width: 100%;
+}
+
+.herov3.owl-carousel .owl-stage-outer {
+    overflow: hidden;
+    box-sizing: content-box;
+    width: 100%;
+    padding: 48px;
+    margin: -48px;
+}
+
+.hero-bg-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-bg-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+    background-repeat: repeat;
+    background-size: 160px 160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.hero-bg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    filter: grayscale(100%) brightness(0.8) contrast(150%);
+    transform: scale(1.05);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+@keyframes heroBgZoomPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.08);
+    }
+}
+
+.hero-bg-layer.active {
+    opacity: 0.4;
+    transform: scale(1);
+    animation: heroBgZoomPulse 12s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-layer.active {
+        animation: none;
+    }
+}
+
+.herov3.owl-carousel .owl-stage {
+    display: flex;
+    align-items: center;
+}
+
+.herov3.owl-carousel .owl-item {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.herov3.owl-carousel .owl-item:not(.active):not(.owl-animated-out) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero__slide {
+    width: 100%;
+    position: relative;
+    outline: none;
+    background: transparent !important;
+}
+
+.herov3 .owl-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5rem;
+    position: relative;
+    z-index: 20;
+}
+
+.herov3 .owl-dot {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    outline: none;
+}
+
+.herov3 .owl-dot span {
+    display: block;
+    width: 12px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.25);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.herov3 .owl-dot.active span {
+    width: 36px;
+    background-color: #c9f500;
+    box-shadow: 0 0 16px rgba(201, 245, 0, 0.7);
+}
+
+@media (min-width: 1024px) {
+    .herov3.owl-carousel {
+        width: 54%;
+    }
+
+    .herov3.owl-carousel .owl-item {
+        justify-content: flex-start;
+    }
+
+    .herov3 .owl-dots {
+        justify-content: flex-start;
+        margin-top: 3.5rem;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fadeIn {
+    animation-name: fadeIn;
+    animation-duration: 0.7s;
+    animation-fill-mode: both;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.fadeOut {
+    animation-name: fadeOut;
+    animation-duration: 0.7s;
+    animation-fill-mode: both;
+}
+
+.hero-v3-section {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+}
+
+.hero-v3-top {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-release-title {
+    line-height: 1.05;
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+}
+
+.hero-release-artist {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.hero-3d-space {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+}
+
+@media (min-width: 1024px) {
+    .hero-3d-space {
+        left: 48%;
+        right: auto;
+        width: min(46%, 620px);
+    }
+}
+
+.hero-3d-box-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-3d-box-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.hero-platform-icons svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.hero-platform-icons .hero-pf-yt svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+}
+
+.hero-platform-icons .hero-pf-bp svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.hero-circle-badge-svg {
+    width: 100% !important;
+    height: 100% !important;
+    fill: currentColor;
+    animation: heroBadgeSpin 16s linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes heroBadgeSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hero-view-release-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none !important;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-view-release-btn:hover svg {
+    transform: rotate(45deg);
+}
