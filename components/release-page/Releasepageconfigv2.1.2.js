@@ -24,7 +24,7 @@ if (typeof window.trackInfo === 'undefined' && typeof window.releaseMeta !== 'un
         language: window.releaseMeta.language,
         length: window.releaseMeta.tracks[0].length
     };
-} 
+}
 // If only trackInfo is defined, generate the new releaseMeta format
 else if (typeof window.releaseMeta === 'undefined' && typeof window.trackInfo !== 'undefined') {
     window.releaseMeta = {
@@ -275,40 +275,14 @@ function audioPlayer() {
     };
 }
 
-function checkTakedown() {
-    const pBody = document.getElementById("postBody");
-    const trkdTls = document.getElementById("trk-dTls");
-    const pFmbTns = document.getElementById("pFm-bTns");
-    const categoryTags = document.getElementById("categorytags");
-    const rTags = document.getElementById("tags");
-    const targetedLabels = document.querySelectorAll('label[for="release-credits"], label[for="offshare-check"], label[for="offqrcode-check"], #play-pause-btn');
-
-    if (pBody && pBody.classList.contains("song-takedown")) {
-      if (pFmbTns) pFmbTns.remove();
-      if (categoryTags) categoryTags.remove();
-      if (rTags) rTags.remove();       
-      trkdTls.insertAdjacentHTML(
-          "beforeend",
-          `<div class="text-sm p-3 flex items-center rounded-full bg-orange-500/10  border border-orange-500/10 text-orange-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span class="ml-2">Platforms &amp; stores links are locked for the takedown process.</span></div>`
-        );
-       targetedLabels.forEach(label => {
-        label.style.opacity = '0.5';
-        label.style.pointerEvents = 'none'; // Makes them unclickable
-       });
-    } 
-    
-}
- 
-
 songInfo();
 audioPlayer();
-checkTakedown();
 
 // Initialize all countdowns
 // <div class="countdown" data-date="year-month-day" data-time="23:00"></div>
 function renderArtistsInstagram(artists) {
     return artists.map(artist => `
-        <a href="${artist.instagram}" target="_blank" rel="noopener" class="group flex items-center justify-between bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.05),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md neon-card hover:bg-white/5 transition-all">
+        <a href="${artist.instagram}" target="_blank" rel="noopener" class="group flex items-center justify-between bg-brand-dark bg-gradient-to-r from-brand-500/10 via-[#0b0b0b]/90 to-[#0b0b0b]/90 backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md neon-card hover:bg-white/5 transition-all">
             <div class="flex items-center gap-3">
                 <svg class="w-5 h-5 text-brand-500 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user-icon lucide-circle-user"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
                 <span class="font-medium text-sm md:text-base text-gray-300 group-hover:text-white transition-colors">
@@ -317,7 +291,7 @@ function renderArtistsInstagram(artists) {
             </div>
 
             <div class="text-gray-400 group-hover:text-brand-500 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-arrow-out-up-right-icon lucide-square-arrow-out-up-right"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"></path><path d="m21 3-9 9" class="s-1"></path><path d="M15 3h6v6" class="s-1"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-arrow-out-up-right-icon lucide-square-arrow-out-up-right"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"></path><path d="m21 3-9 9"></path><path d="M15 3h6v6"></path></svg>
             </div>
         </a>
     `).join("");
@@ -329,7 +303,7 @@ function initializeCountdowns() {
     releaseContent = getElement("#pFm-bTns");
 
     if (countdowns.length === 0) {
-        if (releaseContent) releaseContent.classList.remove("hidden");
+        releaseContent.classList.remove("hidden");
         const playBtn = getElement("#play-pause-btn");
         if (playBtn) playBtn.classList.remove("hidden");
         return;
@@ -346,27 +320,27 @@ function initializeCountdowns() {
         countdownEl.innerHTML = `
 <h6 class="font-cd text-center text-base md:text-lg font-medium tracking-wider mb-6 text-white animate-pulse">${title}</h6>
  <div class="countdown-container flex flex-row flex-wrap justify-center gap-4 px-4">
-    <div class="countdown-unit day flex flex-col items-center bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md  neon-card">
-        <div class="countdown-number text-xl sm:text-3xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
-        <div class="countdown-label text-xs sm:text-sm uppercase text-gray-400">days</div>
+    <div class="countdown-unit day flex flex-col items-center font-ZSE tabular-nums bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-2 rounded-xl shadow-md  neon-card">
+        <div class="countdown-number text-xl sm:text-2xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
+        <div class="countdown-label text-[10px] uppercase tracking-widest text-gray-400">days</div>
     </div>
-    <div class="countdown-unit hour flex flex-col items-center bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md neon-card">
-        <div class="countdown-number text-xl sm:text-3xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
-        <div class="countdown-label text-xs sm:text-sm uppercase text-gray-400">hours</div>
+    <div class="countdown-unit hour flex flex-col items-center font-ZSE tabular-nums bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-2 rounded-xl shadow-md neon-card">
+        <div class="countdown-number text-xl sm:text-2xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
+        <div class="countdown-label text-[10px] uppercase tracking-widest text-gray-400">hours</div>
     </div>
-    <div class="countdown-unit min flex flex-col items-center bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md neon-card">
-        <div class="countdown-number text-xl sm:text-3xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
-        <div class="countdown-label text-xs sm:text-sm uppercase text-gray-400">mins</div>
+    <div class="countdown-unit min flex flex-col items-center font-ZSE tabular-nums bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-2 rounded-xl shadow-md neon-card">
+        <div class="countdown-number text-xl sm:text-2xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
+        <div class="countdown-label text-[10px] uppercase tracking-widest text-gray-400">mins</div>
     </div>
-    <div class="countdown-unit sec flex flex-col items-center bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-3 rounded-lg shadow-md neon-card">
-        <div class="countdown-number text-xl sm:text-3xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
-        <div class="countdown-label text-xs sm:text-sm uppercase text-gray-400">secs</div>
+    <div class="countdown-unit sec flex flex-col items-center font-ZSE tabular-nums bg-[radial-gradient(circle_at_top,rgba(201,244,80,0.15),rgba(255,255,255,0.02))] backdrop-blur-md border border-white/5 px-3 md:px-4 py-2 rounded-xl shadow-md neon-card">
+        <div class="countdown-number text-xl sm:text-2xl font-extrabold text-brand-500 drop-shadow-[0_0_7px_rgba(201,244,1,0.4)]">00</div>
+        <div class="countdown-label text-[10px] uppercase tracking-widest text-gray-400">secs</div>
     </div>
  </div>
 <!-- Artists -->
 <div class="flex items-center w-full mt-6">
   <div class="flex-grow border-t border-white/5"></div>
-  <span class="mx-4 text-gray-500 text-sm font-medium">SUPPORT ARTISTS</span>
+  <span class="mx-4 font-ZSE text-gray-500 text-sm font-medium">SUPPORT ARTISTS</span>
   <div class="flex-grow border-t border-white/5"></div>
 </div>
 
@@ -375,15 +349,15 @@ function initializeCountdowns() {
         ${renderArtistsInstagram(releaseMeta.tracks[0].artists)}
         <div class="flex items-center w-full mt-6">
             <div class="flex-grow border-t border-white/5"></div>
-            <span class="mx-4 text-gray-500 text-sm font-medium">LABEL</span>
+            <span class="mx-4 font-ZSE text-gray-500 text-sm font-medium">LABEL</span>
             <div class="flex-grow border-t border-white/5"></div>
         </div>
-        <div class="flex flex-row flex-wrap justify-center gap-4 mt-4">
-            <a href="https://www.youtube.com/MixVibeRec?sub_confirmation=1" target="_blank" rel="noopener" class="px-4 py-1.5 text-sm font-medium text-red-500 bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-full hover:bg-red-500 hover:text-black transition flex items-center justify-center">
-                <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play-icon lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> MVR <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis-vertical-icon lucide-ellipsis-vertical"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg> Subscribe
+        <div class="flex flex-row flex-wrap justify-center font-ZSE gap-4 mt-4">
+            <a href="https://www.youtube.com/MixVibeRec?sub_confirmation=1" target="_blank" rel="noopener" class="px-4 py-1.5 text-sm font-medium text-red-500 bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-full hover:bg-white hover:text-black transition flex items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/mvrec/serve.mvr.dev@master/assets/img/logos/mvr-mark.svg" alt="MVR" class="w-5 h-5 mr-2 object-contain shrink-0" /> Subscribe
             </a>
-            <a href="https://www.youtube.com/@MixVibeAudion?sub_confirmation=1" target="_blank" rel="noopener" class="px-4 py-1.5 text-sm font-medium text-red-500 bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-full hover:bg-red-500 hover:text-black transition flex items-center justify-center">
-                <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play-icon lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> MVA <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis-vertical-icon lucide-ellipsis-vertical"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg> Subscribe
+            <a href="https://www.youtube.com/@MixVibeAudion?sub_confirmation=1" target="_blank" rel="noopener" class="px-4 py-1.5 text-sm font-medium text-red-500 bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-full hover:bg-white hover:text-black transition flex items-center justify-center">
+                <img src="https://cdn.jsdelivr.net/gh/mvrec/serve.mvr.dev@master/assets/img/logos/mva-mark.svg" alt="MVR" class="w-5 h-5 mr-2 object-contain shrink-0" /> Subscribe
             </a>
              <a href="https://open.spotify.com/user/9swsq4eb9bfrmh7w9h6jgadpo/playlists" target="_blank" rel="noopener"
                 class="px-4 py-1.5 text-sm font-medium text-green-500 bg-green-500/10 backdrop-blur-md border border-green-500/10 rounded-full hover:bg-green-500 hover:text-black transition flex items-center justify-center">
